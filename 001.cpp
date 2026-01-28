@@ -24,7 +24,7 @@ void mostrarLibros(const vector<vector<string>>& libros,
              << " | Prestados: " << stock[i][1] << endl;
     }
 }
-// Guardar libro
+// Guardara los libro
 void guardarLibro(vector<vector<string>>& libros,
                   vector<vector<int>>& stock,
                   vector<vector<int>>& prestamos) {
@@ -41,11 +41,10 @@ void guardarLibro(vector<vector<string>>& libros,
     prestamos.push_back({0, 0, 0, 0, 0});
     cout << "Libro guardado correctamente.\n";
 }
-// Insertar libro (uso de insert)
+// Insertara un libro (uso de insert)
 void insertarLibro(vector<vector<string>>& libros,
                    vector<vector<int>>& stock,
                    vector<vector<int>>& prestamos) {
-
     int pos = leerPositivo("Posicion donde insertar: ");
     if (pos > libros.size()) {
         cout << "Posicion invalida.\n";
@@ -64,13 +63,11 @@ void insertarLibro(vector<vector<string>>& libros,
     prestamos.insert(prestamos.begin() + pos, {0, 0, 0, 0, 0});
     cout << "Libro insertado correctamente.\n";
 }
-// Registrar prestamo
+// Registrara si se realiza algun prestamo
 void prestarLibro(vector<vector<int>>& stock,
                   vector<vector<int>>& prestamos) {
-
     int id = leerPositivo("ID del libro: ");
     int dia = leerPositivo("Dia (0=Lun, 1=Mar, 2=Mie, 3=Jue, 4=Vie): ");
-
     if (id < stock.size() && dia < 5 && stock[id][0] > 0) {
         stock[id][0]--;
         stock[id][1]++;
@@ -91,32 +88,26 @@ void mostrarDisponibles(const vector<vector<string>>& libros,
         }
     }
 }
-
-// Modificar informacion de un libro
+// Modificara la informacion de un libro si es necesario
 void modificarLibro(vector<vector<string>>& libros,
                     vector<vector<int>>& stock) {
-
     int id = leerPositivo("ID del libro a modificar: ");
     if (id >= libros.size()) {
         cout << "ID invalido.\n";
         return;
     }
-
     cin.ignore();
     cout << "Nuevo nombre: ";
     getline(cin, libros[id][0]);
     cout << "Nueva categoria: ";
     getline(cin, libros[id][1]);
     stock[id][0] = leerPositivo("Nuevo stock total: ");
-
     cout << "Libro modificado correctamente.\n";
 }
-
-// Eliminar libro (uso de erase)
+// Eliminara si hay algun libro  inexistente  (uso de erase)
 void eliminarLibro(vector<vector<string>>& libros,
                    vector<vector<int>>& stock,
                    vector<vector<int>>& prestamos) {
-
     int id = leerPositivo("ID del libro a eliminar: ");
     if (id >= libros.size()) {
         cout << "ID invalido.\n";
@@ -127,7 +118,7 @@ void eliminarLibro(vector<vector<string>>& libros,
     prestamos.erase(prestamos.begin() + id);
     cout << "Libro eliminado correctamente.\n";
 }
-// Buscar libro por nombre o categoria
+// Buscara libros por el nombre o categoria
 void buscarLibro(const vector<vector<string>>& libros) {
     string texto;
     cin.ignore();
@@ -141,7 +132,7 @@ void buscarLibro(const vector<vector<string>>& libros) {
         }
     }
 }
-// Reporte estadistico
+// Reporte estadistico de la informacion complementada por el usuario
 void reporte(const vector<vector<string>>& libros,
              const vector<vector<int>>& prestamos) {
     vector<string> dias = {"Lunes","Martes","Miercoles","Jueves","Viernes"};
@@ -161,7 +152,7 @@ void reporte(const vector<vector<string>>& libros,
         cout << "Dia con mas prestamos: " << dias[diaMax] << endl;
     }
 }
-// ================== MAIN ==================
+//Menu todal de la infoemacion que necesitemos
 int main() {
     vector<vector<string>> libros;
     vector<vector<int>> stock;
@@ -195,3 +186,4 @@ int main() {
     } while (opcion != 0);
     return 0;
 }
+
